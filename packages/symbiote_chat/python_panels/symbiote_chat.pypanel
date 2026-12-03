@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <interface name="symbiote::chat" label="Symbiote Chat" icon="MISC_python" showNetworkNavigationBar="false" help_url="">
+    <script><![CDATA[panel = None
+
+
+def onCreateInterface():
+    global panel
+    from symbiote_houdini.adapter import HOUDINI
+    from symbiote_dcc.panel import SymbioteChatPanel
+
+    panel = SymbioteChatPanel(HOUDINI)
+    return panel
+
+
+def onDestroyInterface():
+    global panel
+    if panel is not None:
+        panel.shutdown()
+        panel = None
+]]></script>
+    <includeInPaneTabMenu menu_position="0" create_separator="false"/>
+    <help><![CDATA[Symbiote chat inside Houdini.]]></help>
+  </interface>
+</pythonPanelDocument>

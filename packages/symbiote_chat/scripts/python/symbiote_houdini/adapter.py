@@ -15,5 +15,6 @@ HOUDINI = DccAdapter(
     TOOLS,
     version_label(),
     "houdini_scene_info",
+    trust_base="certifi",  # Houdini ships certifi on every platform
     host_version=lambda: hou.applicationVersionString(),
 )
